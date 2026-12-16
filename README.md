@@ -14,7 +14,8 @@ Static client reporting site for John Ramsay Insurance Agency LLC (GOAL account 
   - `John-Ramsay-Source-ZIP-Sales-11-20-26.html` and `John-Ramsay-ZIP-Sales-11-20-26.csv`: sales by source, ad channel, county and ZIP
   - `John-Ramsay-Inbound-Call-Review-11-20-26.html`: inbound call review, Aug 22 to Nov 20, 2026 (the last 90 days)
   - `John-Ramsay-Most-Valuable-Prospect-11-20-26.html`: for Auto and Home, the attribute values with the most bound policies, lowest CPA marked
-  - `John-Ramsay-Update-Since-Nov-20-12-16-26.html`: update since the Nov 20 review, from the Dec 16 90-day status export and GOAL through Dec 16, 2026 (new leads, year to date updated, results by producer, what we changed, inbound calls since Nov 20)
+  - `John-Ramsay-Update-Since-Nov-20-12-16-26.html`: update since the Nov 20 review, from the Dec 16 90-day status export and GOAL through Dec 15, 2026, the last full day (new leads, year to date updated, results by producer, what we changed, inbound calls since Nov 20)
+  - `John-Ramsay-Performance-by-Window-12-16-26.html`: performance metrics by reporting window (30, 60, 90 and 120 days and annual, all ending Dec 15, 2026): leads, spend, quote rate, bind rate, quote to bind, contact rate (30, 60 and 90 day views only), items, CPA, cost per item and cost per quote, for all campaigns and by campaign. Leads and spend are GOAL's counts for the window; quotes, sales and items are counted on leads that arrived inside the window. The hub carries the same toggle on its performance panel. The choice is remembered in localStorage key `goal-window`, and `?w=30`, `?w=60`, `?w=90`, `?w=120` or `?w=year` sets it. The other reports are not windowed and stay year to date through Nov 20.
 - Website & Research (Oct 14, 2026):
   - `John-Ramsay-SEO-Audit-10-14-26.html`: agency web page and local listings audit
   - `John-Ramsay-WA-*`: Washington demographic and wildfire/earthquake research, plus the ZIP CSV

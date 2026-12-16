@@ -205,6 +205,21 @@ body{margin:0;}
 :root[data-theme="dark"] .theme-toggle:hover{color:#339fff;border-color:#64748b;}
 :root[data-theme="dark"] .theme-toggle .i-sun{display:block;} :root[data-theme="dark"] .theme-toggle .i-moon{display:none;}
 @media print{ .theme-toggle{display:none !important;} }
+
+/* ---------- Reporting window toggle ---------- */
+.wbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:20px;}
+.wbar .wl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);}
+.wseg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--border-subtle);border-radius:9999px;background:var(--surface);box-shadow:var(--shadow-card);}
+.wseg button{font:inherit;font-size:14px;font-weight:500;line-height:20px;color:var(--ink-muted);background:transparent;border:0;border-radius:9999px;padding:7px 16px;cursor:pointer;transition:background .15s,color .15s;}
+.wseg button:hover{color:var(--ink);background:var(--surface-raised);}
+.wseg button.on{background:var(--brand);color:var(--on-brand);font-weight:600;}
+.wseg button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px;}
+.wbar .wp{font-size:14px;color:var(--ink-muted);}
+.wbar .wp b{color:var(--ink);font-weight:600;}
+.win[hidden]{display:none !important;}
+@media (max-width:640px){.wseg{border-radius:18px;}.wseg button{padding:7px 9px;font-size:12.5px;}}
+@media print{.wseg button{display:none;}.wseg button.on{display:inline-block;background:transparent;color:#001020;border:1px solid #dbe2ec;}.wseg{border:0;box-shadow:none;padding:0;}}
+.card.flow.win{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -221,34 +236,86 @@ body{margin:0;}
     <div class="eb">John Ramsay Insurance Agency &middot; Performance Reports</div>
     <div class="rule"></div>
     <h1>This year, your campaigns have brought in 77 households sold and 177 items.</h1>
-    <p class="lead">$381 per item and a $875 CPA, year to date through Dec 16. Two households and 13 quotes are new since the Nov 20 review.</p>
-    <p class="who">Prepared for <b>John</b> &middot; Seattle, WA &middot; Year to date, Jan 1 through Dec 16, 2026</p>
+    <p class="lead">$380 per item and a $874 CPA, year to date through Dec 15. Two households and 15 quotes are new since the Nov 20 review.</p>
+    <p class="who">Prepared for <b>John</b> &middot; Seattle, WA &middot; Year to date, Jan 1 through Dec 15, 2026</p>
   </section>
 
   <section class="card flow" aria-label="New since the Nov 20 review" style="margin-bottom:20px">
-    <div class="cap">New since the Nov 20 review &middot; through Dec 16, 2026</div>
+    <div class="cap">New since the Nov 20 review &middot; through Dec 15, 2026</div>
     <div class="steps">
-      <div class="step"><div class="l">New leads</div><div class="v">312</div><div class="tr none"></div><div class="d">Nov 21 to Dec 16 &middot; $4,340 spend</div></div>
-      <div class="step"><div class="l">Newly quoted</div><div class="v">13</div><div class="tr none"></div><div class="d">6 on new leads &middot; 7 on earlier leads</div></div>
+      <div class="step"><div class="l">New leads</div><div class="v">308</div><div class="tr none"></div><div class="d">Nov 21 to Dec 15 &middot; $4,234 spend</div></div>
+      <div class="step"><div class="l">Newly quoted</div><div class="v">15</div><div class="tr none"></div><div class="d">6 on new leads &middot; 9 on earlier leads</div></div>
       <div class="step"><div class="l">New households sold</div><div class="v hl">2</div><div class="tr none"></div><div class="d">Home and Home (Marketplace) &middot; 5 items</div></div>
       <div class="step"><div class="l">Households sold this year</div><div class="v hl">77</div><div class="tr none"></div><div class="d">was 75</div></div>
       <div class="step"><div class="l">Items this year</div><div class="v">177</div><div class="tr none"></div><div class="d">was 168</div></div>
-      <div class="step"><div class="l">CPA this year</div><div class="v">$875</div><div class="tr none"></div><div class="d">was $840 &middot; $381 per item</div></div>
+      <div class="step"><div class="l">CPA this year</div><div class="v">$874</div><div class="tr none"></div><div class="d">was $840 &middot; $380 per item</div></div>
     </div>
     <a class="go" href="John-Ramsay-Update-Since-Nov-20-12-16-26.html" style="display:inline-block;margin-top:14px">Open the update since Nov 20 &rarr;</a>
   </section>
 
-  <section class="card flow" aria-label="From spend to sales">
-    <div class="cap">From spend to sales &middot; year to date at the Nov 20 review</div>
+  <div id="window"></div>
+  <div class="wbar"><span class="wl">Reporting window</span><div class="wseg" role="group" aria-label="Reporting window"><button type="button" data-w="30" aria-pressed="false">30 days</button><button type="button" data-w="60" aria-pressed="false">60 days</button><button type="button" data-w="90" aria-pressed="false">90 days</button><button type="button" data-w="120" aria-pressed="false">120 days</button><button type="button" data-w="year" aria-pressed="true" class="on">Annual</button></div><span class="wp" data-wtext="period"><b>Annual, year to date</b> &middot; Jan 1 through Dec 15, 2026</span></div>
+  <section class="card flow win" data-win="30" aria-label="Performance, last 30 days" hidden>
+    <div class="cap">Performance &middot; Last 30 days &middot; Nov 16 through Dec 15, 2026 &middot; all campaigns</div>
     <div class="steps">
-      <div class="step"><div class="l">Ad spend</div><div class="v">$63,035</div><div class="tr none"></div><div class="d">Jan 1 to Nov 20 &middot; Marketplace included</div></div>
-      <div class="step"><div class="l">Leads</div><div class="v">3,579</div><div class="tr"><i style="width:100%"></i></div><div class="d">Auto 1,344 &middot; Home 1,157 &middot; Marketplace 1,078</div></div>
-      <div class="step"><div class="l">Quoted</div><div class="v">226</div><div class="tr"><i style="width:6.3%"></i></div><div class="d">6.3% of leads</div></div>
-      <div class="step"><div class="l">Households sold</div><div class="v hl">75</div><div class="tr"><i style="width:2.1%"></i></div><div class="d">2.1% of leads &middot; 33.2% of quotes</div></div>
-      <div class="step"><div class="l">Items</div><div class="v">168</div><div class="tr none"></div><div class="d">$375 per item</div></div>
-      <div class="step"><div class="l">CPA</div><div class="v">$840</div><div class="tr none"></div><div class="d">$63,035.40 &divide; 75</div></div>
+      <div class="step"><div class="l">Ad spend</div><div class="v">$5,569</div><div class="tr none"></div><div class="d">387 leads</div></div>
+      <div class="step"><div class="l">Quote rate</div><div class="v">2.8%</div><div class="tr"><i style="width:2.8%"></i></div><div class="d">11 of 387 leads quoted</div></div>
+      <div class="step"><div class="l">Bind rate</div><div class="v hl">0.3%</div><div class="tr"><i style="width:0.3%"></i></div><div class="d">1 households sold</div></div>
+      <div class="step"><div class="l">Quote to bind</div><div class="v">9.1%</div><div class="tr"><i style="width:9.1%"></i></div><div class="d">1 of 11 quotes sold</div></div>
+      <div class="step"><div class="l">CPA</div><div class="v">$5,569</div><div class="tr none"></div><div class="d">$5,569 per item &middot; 1 items</div></div>
+      <div class="step"><div class="l">Contact rate</div><div class="v">7.5%</div><div class="tr none"></div><div class="d">29 leads contacted</div></div>
     </div>
+    <a class="go" data-wlink="John-Ramsay-Performance-by-Window-12-16-26.html" href="John-Ramsay-Performance-by-Window-12-16-26.html" style="display:inline-block;margin-top:14px">Open performance by window, by campaign &rarr;</a>
   </section>
+  <section class="card flow win" data-win="60" aria-label="Performance, last 60 days" hidden>
+    <div class="cap">Performance &middot; Last 60 days &middot; Oct 17 through Dec 15, 2026 &middot; all campaigns</div>
+    <div class="steps">
+      <div class="step"><div class="l">Ad spend</div><div class="v">$10,838</div><div class="tr none"></div><div class="d">794 leads</div></div>
+      <div class="step"><div class="l">Quote rate</div><div class="v">5.8%</div><div class="tr"><i style="width:5.8%"></i></div><div class="d">46 of 794 leads quoted</div></div>
+      <div class="step"><div class="l">Bind rate</div><div class="v hl">1.4%</div><div class="tr"><i style="width:1.4%"></i></div><div class="d">11 households sold</div></div>
+      <div class="step"><div class="l">Quote to bind</div><div class="v">23.9%</div><div class="tr"><i style="width:23.9%"></i></div><div class="d">11 of 46 quotes sold</div></div>
+      <div class="step"><div class="l">CPA</div><div class="v">$985</div><div class="tr none"></div><div class="d">$542 per item &middot; 20 items</div></div>
+      <div class="step"><div class="l">Contact rate</div><div class="v">10.8%</div><div class="tr none"></div><div class="d">86 leads contacted</div></div>
+    </div>
+    <a class="go" data-wlink="John-Ramsay-Performance-by-Window-12-16-26.html" href="John-Ramsay-Performance-by-Window-12-16-26.html" style="display:inline-block;margin-top:14px">Open performance by window, by campaign &rarr;</a>
+  </section>
+  <section class="card flow win" data-win="90" aria-label="Performance, last 90 days" hidden>
+    <div class="cap">Performance &middot; Last 90 days &middot; Sep 17 through Dec 15, 2026 &middot; all campaigns</div>
+    <div class="steps">
+      <div class="step"><div class="l">Ad spend</div><div class="v">$15,721</div><div class="tr none"></div><div class="d">1,304 leads</div></div>
+      <div class="step"><div class="l">Quote rate</div><div class="v">5.6%</div><div class="tr"><i style="width:5.6%"></i></div><div class="d">73 of 1,304 leads quoted</div></div>
+      <div class="step"><div class="l">Bind rate</div><div class="v hl">1.4%</div><div class="tr"><i style="width:1.4%"></i></div><div class="d">18 households sold</div></div>
+      <div class="step"><div class="l">Quote to bind</div><div class="v">24.7%</div><div class="tr"><i style="width:24.7%"></i></div><div class="d">18 of 73 quotes sold</div></div>
+      <div class="step"><div class="l">CPA</div><div class="v">$873</div><div class="tr none"></div><div class="d">$393 per item &middot; 40 items</div></div>
+      <div class="step"><div class="l">Contact rate</div><div class="v">11.4%</div><div class="tr none"></div><div class="d">149 leads contacted</div></div>
+    </div>
+    <a class="go" data-wlink="John-Ramsay-Performance-by-Window-12-16-26.html" href="John-Ramsay-Performance-by-Window-12-16-26.html" style="display:inline-block;margin-top:14px">Open performance by window, by campaign &rarr;</a>
+  </section>
+  <section class="card flow win" data-win="120" aria-label="Performance, last 120 days" hidden>
+    <div class="cap">Performance &middot; Last 120 days &middot; Aug 18 through Dec 15, 2026 &middot; all campaigns</div>
+    <div class="steps">
+      <div class="step"><div class="l">Ad spend</div><div class="v">$20,789</div><div class="tr none"></div><div class="d">1,756 leads</div></div>
+      <div class="step"><div class="l">Quote rate</div><div class="v">5.9%</div><div class="tr"><i style="width:5.9%"></i></div><div class="d">104 of 1,756 leads quoted</div></div>
+      <div class="step"><div class="l">Bind rate</div><div class="v hl">1.1%</div><div class="tr"><i style="width:1.1%"></i></div><div class="d">20 households sold</div></div>
+      <div class="step"><div class="l">Quote to bind</div><div class="v">19.2%</div><div class="tr"><i style="width:19.2%"></i></div><div class="d">20 of 104 quotes sold</div></div>
+      <div class="step"><div class="l">CPA</div><div class="v">$1,039</div><div class="tr none"></div><div class="d">$495 per item &middot; 42 items</div></div>
+      <div class="step"><div class="l">Contact rate</div><div class="v">Not shown</div><div class="tr none"></div><div class="d">30, 60 and 90 day views</div></div>
+    </div>
+    <a class="go" data-wlink="John-Ramsay-Performance-by-Window-12-16-26.html" href="John-Ramsay-Performance-by-Window-12-16-26.html" style="display:inline-block;margin-top:14px">Open performance by window, by campaign &rarr;</a>
+  </section>
+  <section class="card flow win" data-win="year" aria-label="Performance, annual, year to date">
+    <div class="cap">Performance &middot; Annual, year to date &middot; Jan 1 through Dec 15, 2026 &middot; all campaigns</div>
+    <div class="steps">
+      <div class="step"><div class="l">Ad spend</div><div class="v">$67,270</div><div class="tr none"></div><div class="d">3,887 leads</div></div>
+      <div class="step"><div class="l">Quote rate</div><div class="v">6.2%</div><div class="tr"><i style="width:6.2%"></i></div><div class="d">241 of 3,887 leads quoted</div></div>
+      <div class="step"><div class="l">Bind rate</div><div class="v hl">2.0%</div><div class="tr"><i style="width:2.0%"></i></div><div class="d">77 households sold</div></div>
+      <div class="step"><div class="l">Quote to bind</div><div class="v">32.0%</div><div class="tr"><i style="width:32.0%"></i></div><div class="d">77 of 241 quotes sold</div></div>
+      <div class="step"><div class="l">CPA</div><div class="v">$874</div><div class="tr none"></div><div class="d">$380 per item &middot; 177 items</div></div>
+      <div class="step"><div class="l">Contact rate</div><div class="v">Not shown</div><div class="tr none"></div><div class="d">30, 60 and 90 day views</div></div>
+    </div>
+    <a class="go" data-wlink="John-Ramsay-Performance-by-Window-12-16-26.html" href="John-Ramsay-Performance-by-Window-12-16-26.html" style="display:inline-block;margin-top:14px">Open performance by window, by campaign &rarr;</a>
+  </section>
+
 
   <section class="sec">
     <h2>Three things to know</h2>
@@ -274,9 +341,9 @@ body{margin:0;}
 
       <article class="card find">
         <span class="cap brand">Biggest opening</span>
-        <h3>267 of the 312 new leads have not been reached yet</h3>
-        <div class="seg" role="img" aria-label="New leads: 148 attempting contact, 119 no status yet, 19 contacted, 26 other"><i class="c1" style="width:47.4%"></i><i class="c5" style="width:38.1%"></i><i class="c7"></i></div>
-        <div class="key"><span><i class="sw c1"></i><b>148</b> Attempting Contact</span><span><i class="sw c5"></i><b>119</b> no status yet</span><span><i class="sw c7"></i><b>19</b> contacted &middot; 26 other or not listed</span></div>
+        <h3>267 of the 308 new leads have not been reached yet</h3>
+        <div class="seg" role="img" aria-label="New leads: 148 attempting contact, 119 no status yet, 19 contacted, 22 other"><i class="c1" style="width:48.1%"></i><i class="c5" style="width:38.6%"></i><i class="c7"></i></div>
+        <div class="key"><span><i class="sw c1"></i><b>148</b> Attempting Contact</span><span><i class="sw c5"></i><b>119</b> no status yet</span><span><i class="sw c7"></i><b>19</b> contacted &middot; 22 other or not listed</span></div>
         <p>A second attempt at a different time of day, by text as well as phone, is the most direct path to more quotes. A producer is listed on 37 of the new leads so far.</p>
         <a class="go" href="#next">See the next steps &rarr;</a>
       </article>
@@ -305,11 +372,12 @@ body{margin:0;}
   </section>
 
   <section class="sec" id="s1">
-    <div class="bhead"><span class="ix">01</span><div><h2>Campaign Reports</h2><p>Year to date, Jan 1 through Nov 20, 2026 &middot; update through Dec 16, 2026</p></div></div>
+    <div class="bhead"><span class="ix">01</span><div><h2>Campaign Reports</h2><p>Year to date, Jan 1 through Nov 20, 2026 &middot; update through Dec 15, 2026</p></div></div>
 
     <h3 class="q">How are we doing overall?</h3>
     <div class="cards">
-      <a class="rc" href="John-Ramsay-Update-Since-Nov-20-12-16-26.html"><span class="ix">New</span><span class="t">Update Since Nov 20</span><span class="p">312 new leads &middot; 13 newly quoted &middot; 77 households sold this year</span><span class="go">Open report &rarr;</span></a>
+      <a class="rc" href="John-Ramsay-Update-Since-Nov-20-12-16-26.html"><span class="ix">New</span><span class="t">Update Since Nov 20</span><span class="p">308 new leads &middot; 15 newly quoted &middot; 77 households sold this year</span><span class="go">Open report &rarr;</span></a>
+      <a class="rc" data-wlink="John-Ramsay-Performance-by-Window-12-16-26.html" href="John-Ramsay-Performance-by-Window-12-16-26.html"><span class="ix">New</span><span class="t">Performance by Window</span><span class="p">Quote rate, bind rate, CPA and more &middot; 30, 60, 90 and 120 days and annual</span><span class="go">Open report &rarr;</span></a>
       <a class="rc" href="John-Ramsay-Campaign-Overview-YTD-11-20-26.html"><span class="ix">01</span><span class="t">Campaign Overview</span><span class="p">3,579 leads &middot; $840 CPA &middot; $375 per item</span><span class="go">Open report &rarr;</span></a>
       <a class="rc" href="John-Ramsay-Monthly-Sales-by-Source-11-20-26.html"><span class="ix">02</span><span class="t">Monthly Sales by Source &amp; Aid</span><span class="p">75 households sold &middot; 168 items &middot; 226 quoted</span><span class="go">Open report &rarr;</span></a>
     </div>
@@ -346,5 +414,21 @@ body{margin:0;}
 <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
 </button>
+<script>
+/* Reporting window: 30, 60, 90 or 120 days, or annual. The choice is remembered
+   across this site; ?w=30 (60, 90, 120, year) in the address sets it. */
+(function(){var K='goal-window',W=['30','60','90','120','year'],M={"period": {"30": "<b>Last 30 days</b> &middot; Nov 16 through Dec 15, 2026", "60": "<b>Last 60 days</b> &middot; Oct 17 through Dec 15, 2026", "90": "<b>Last 90 days</b> &middot; Sep 17 through Dec 15, 2026", "120": "<b>Last 120 days</b> &middot; Aug 18 through Dec 15, 2026", "year": "<b>Annual, year to date</b> &middot; Jan 1 through Dec 15, 2026"}};
+function pick(){try{var p=new URLSearchParams(location.search).get('w');if(W.indexOf(p)>=0)return p;var s=localStorage.getItem(K);if(W.indexOf(s)>=0)return s;}catch(e){}return 'year';}
+function show(w,save){
+  document.querySelectorAll('.win').forEach(function(p){p.hidden=p.getAttribute('data-win')!==w;});
+  document.querySelectorAll('.wseg button').forEach(function(b){var on=b.getAttribute('data-w')===w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  document.querySelectorAll('[data-wtext]').forEach(function(el){var k=el.getAttribute('data-wtext');if(M[k]&&M[k][w]!==undefined)el.innerHTML=M[k][w];});
+  document.querySelectorAll('a[data-wlink]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-wlink')+'?w='+w);});
+  if(save){try{localStorage.setItem(K,w);}catch(e){}}
+}
+document.querySelectorAll('.wseg button').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-w'),true);});});
+show(pick(),false);
+})();
+</script>
 </body>
 </html>
